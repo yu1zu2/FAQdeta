@@ -20,13 +20,13 @@ namespace FAQdeta.Controllers
         }
 
         // GET: Faqs
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index()    //FAQ一覧画面の表示処理（GET）
         {
             return View(await _context.Faq.ToListAsync());
         }
 
         // GET: Faqs/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(int? id)   //FAQの詳細表示処理（GET）
         {
             if (id == null)
             {
@@ -49,12 +49,30 @@ namespace FAQdeta.Controllers
             return View();
         }
 
+        // GET: Faqs/CreateAnswer
+        [HttpGet]
+        public IActionResult CreateAnswer()
+        {
+            return View();
+        }
+
         // POST: Faqs/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Question,Answer,Vector")] Faq faq)
+        public async Task<IActionResult> Create([Bind("Id,Question,Answer,Vector")] Faq faq)    //FAQの新規作成処理（POST）
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Add(faq);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            return View(faq);
+        }
+
+        public async Task<IActionResult> CreateAnswer([Bind("Id,Question,Answer,Vector")] Faq faq)    //FAQの回答新規作成処理（POST）
         {
             if (ModelState.IsValid)
             {
@@ -66,7 +84,7 @@ namespace FAQdeta.Controllers
         }
 
         // GET: Faqs/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(int? id)  //FAQデータの編集画面を表示するためのアクションメソッド（GET）
         {
             if (id == null)
             {
@@ -86,7 +104,7 @@ namespace FAQdeta.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Question,Answer,Vector")] Faq faq)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Question,Answer,Vector")] Faq faq)  //FAQデータの更新処理（POST）
         {
             if (id != faq.Id)
             {
@@ -117,7 +135,7 @@ namespace FAQdeta.Controllers
         }
 
         // GET: Faqs/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)    //削除確認画面の表示処理（GET）
         {
             if (id == null)
             {
@@ -137,7 +155,7 @@ namespace FAQdeta.Controllers
         // POST: Faqs/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)    //FAQデータの削除処理（POST）
         {
             var faq = await _context.Faq.FindAsync(id);
             if (faq != null)

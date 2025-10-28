@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿//マイグレーションクラスで、データベースに Faq テーブルを作成・削除する処理を定義しています
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 

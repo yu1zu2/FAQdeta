@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using FAQdeta.Models;
 
+//データベースコンテキストクラス（FAQdetaContext） を定義しています
 namespace FAQdeta.Data
 {
     public class FAQdetaContext : DbContext
